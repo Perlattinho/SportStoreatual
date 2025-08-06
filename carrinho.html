@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carrinho - SportStore</title>
+  <link rel="icon" href="img/logo.png" type="image/png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      padding-top: 70px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    .dark-mode {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+    .dark-mode .table {
+      color: #e0e0e0;
+    }
+    .dark-mode .table thead {
+      background-color: #1e1e1e;
+    }
+    .dark-mode .table tbody tr {
+      background-color: #1f1f1f;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="img/logo.png" alt="Logo" width="30" /> SportStore
+      </a>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+          <li class="nav-item"><a class="nav-link" href="ajuda.html">Ajuda</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="recomendacao.html">Recomendações</a></li>
+          <li class="nav-item"><a class="nav-link" href="meus-pedidos.html">Meus Pedidos</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="carrinho.html">
+              <i class="fas fa-shopping-cart"></i> <span id="cart-count" class="badge bg-warning text-dark">0</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <button class="btn btn-outline-light btn-sm" onclick="toggleDarkMode()">🌙</button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+    <h2 class="mb-4">Seu Carrinho</h2>
+    <div class="table-responsive">
+      <table class="table table-bordered align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>Produto</th>
+            <th>Quantidade</th>
+            <th>Preço Unitário</th>
+            <th>Subtotal</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="cart-items"></tbody>
+        <tfoot>
+          <tr>
+            <th colspan="3" class="text-end">Total:</th>
+            <th id="total-price">R$ 0,00</th>
+            <th></th>
+          </tr>
+          <tr>
+            <th colspan="3" class="text-end">Cupom de Desconto:</th>
+            <th colspan="2">
+              <input type="text" id="cupom" class="form-control form-control-sm" placeholder="EX: FUT10">
+            </th>
+          </tr>
+          <tr>
+            <th colspan="3" class="text-end">Parcelar em:</th>
+            <th colspan="2">
+              <select id="parcelas" class="form-select form-select-sm">
+                <option value="1">1x sem juros</option>
+                <option value="2">2x sem juros</option>
+                <option value="3">3x sem juros</option>
+                <option value="6">6x sem juros</option>
+              </select>
+            </th>
+          </tr>
+          <tr>
+            <th colspan="3" class="text-end">Total por Parcela:</th>
+            <th id="parcela-price">R$ 0,00</th>
+            <th></th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <div class="text-end">
+      <button class="btn btn-success btn-lg" onclick="finalizarCompra()">Finalizar Compra</button>
+    </div>
+  </div>
+
+  <footer class="bg-dark text-white text-center p-3 mt-5">
+    <p class="mb-0">&copy; 2025 SportStore - Todos os direitos reservados</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const btn = document.querySelector('button[onclick="toggleDarkMode()"]');
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      localStorage.setItem("darkMode", isDark);
+      if (btn) btn.textContent = isDark ? "☀️" : "🌙";
+    }
+
+    function carregarCarrinho() {
+      const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      const tbody = document.getElementById("cart-items");
+      tbody.innerHTML = "";
+      let total = 0;
+
+      carrinho.forEach((item, index) => {
+        const subtotal = item.preco * item.quantidade;
+        total += subtotal;
+        const row = `
+          <tr>
+            <td>${item.nome}</td>
+            <td>
+              <button class="btn btn-sm btn-secondary" onclick="alterarQtd(${index}, -1)">-</button>
+              <span class="mx-2">${item.quantidade}</span>
+              <button class="btn btn-sm btn-secondary" onclick="alterarQtd(${index}, 1)">+</button>
+            </td>
+            <td>R$ ${item.preco.toFixed(2).replace('.', ',')}</td>
+            <td>R$ ${(subtotal).toFixed(2).replace('.', ',')}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="removerItem(${index})"><i class="fas fa-trash"></i></button></td>
+          </tr>
+        `;
+        tbody.innerHTML += row;
+      });
+
+      document.getElementById("total-price").textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+      const parcelas = document.getElementById("parcelas").value;
+      const valorParcela = total / parcelas;
+      document.getElementById("parcela-price").textContent = 'R$ ' + valorParcela.toFixed(2).replace('.', ',');
+    }
+
+    function alterarQtd(index, delta) {
+      const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      carrinho[index].quantidade += delta;
+      if (carrinho[index].quantidade <= 0) carrinho.splice(index, 1);
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      carregarCarrinho();
+    }
+
+    function removerItem(index) {
+      const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      carrinho.splice(index, 1);
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      carregarCarrinho();
+    }
+
+    function finalizarCompra() {
+      const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+        return;
+      }
+      const pagamento = prompt("Escolha a forma de pagamento: Cartão / Pix / Boleto").toLowerCase();
+      if (!["cartão", "pix", "boleto"].includes(pagamento)) {
+        alert("Forma de pagamento inválida!");
+        return;
+      }
+      const total = carrinho.reduce((sum, item) => sum + item.preco * item.quantidade, 0);
+      const itens = carrinho.map(item => item.nome).join(", ");
+      const pedidos = JSON.parse(localStorage.getItem("pedidos")) || [];
+      const pedido = {
+        id: Date.now(),
+        data: new Date().toLocaleDateString(),
+        itens,
+        total: total.toFixed(2),
+        status: "Em trânsito"
+      };
+      pedidos.push(pedido);
+      localStorage.setItem("pedidos", JSON.stringify(pedidos));
+      localStorage.removeItem("carrinho");
+      alert(`Compra finalizada com ${pagamento}. Pedido salvo!`);
+      location.reload();
+    }
+
+    document.getElementById("parcelas").addEventListener("change", carregarCarrinho);
+    document.getElementById("cupom").addEventListener("input", () => {
+      let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      let desconto = 0;
+      const cupom = document.getElementById("cupom").value.trim().toUpperCase();
+      if (cupom === "FUT10") desconto = 0.1;
+      else if (cupom === "FUT25") desconto = 0.25;
+      carrinho = carrinho.map(item => ({ ...item, preco: item.precoBase || item.preco }));
+      carrinho.forEach(item => item.precoBase = item.preco);
+      carrinho.forEach(item => item.preco = item.precoBase * (1 - desconto));
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+      carregarCarrinho();
+    });
+
+    function atualizarContadorCarrinho() {
+      const carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+      const totalItens = carrinho.reduce((sum, item) => sum + item.quantidade, 0);
+      const contador = document.getElementById("cart-count");
+      if (contador) contador.textContent = totalItens;
+    }
+
+    window.onload = () => {
+      if (localStorage.getItem("darkMode") === "true") {
+        document.body.classList.add("dark-mode");
+        if (btn) btn.textContent = "☀️";
+      }
+      carregarCarrinho();
+      atualizarContadorCarrinho();
+    };
+  </script>
+</body>
+</html>

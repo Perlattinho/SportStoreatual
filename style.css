@@ -1,0 +1,148 @@
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f9f9f9;
+}
+
+/* Modo escuro */
+body.dark-mode {
+  background-color: #121212;
+  color: #fff;
+}
+
+.dark-mode .card {
+  background-color: #1f1f1f;
+  color: #fff;
+}
+ /* style.css */
+
+/* Fonte geral */
+body {
+  font-family: 'Roboto', sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+  transition: background 0.3s, color 0.3s;
+  padding-top: 70px; /* Compensa navbar fixa */
+}
+
+/* NAVBAR */
+.navbar-brand img {
+  vertical-align: middle;
+  max-height: 40px;
+}
+
+.navbar-nav .nav-link {
+  margin-left: 10px;
+  transition: color 0.2s;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffc107;
+}
+
+/* DARK MODE */
+.dark-mode {
+  background-color: #121212;
+  color: #e0e0e0;
+}
+
+.dark-mode .navbar {
+  background-color: #1f1f1f !important;
+}
+
+.dark-mode .navbar .nav-link {
+  color: #e0e0e0;
+}
+
+.dark-mode .navbar .nav-link:hover {
+  color: #ffc107;
+}
+
+.dark-mode .table {
+  background-color: #1e1e1e;
+  color: #e0e0e0;
+}
+
+.dark-mode .table th {
+  background-color: #2c2c2c;
+  color: #ffffff;
+}
+
+.dark-mode .card {
+  background-color: #1f1f1f;
+  color: #ffffff;
+  border: 1px solid #333;
+}
+
+/* CARDS DE PRODUTOS */
+.card {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+/* BOTÕES */
+.btn {
+  border-radius: 0.5rem;
+  transition: background 0.2s;
+}
+
+.btn-outline-primary:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+
+/* FORMULÁRIOS */
+form .form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+  border-color: #0d6efd;
+}
+
+/* RODAPÉ */
+footer {
+  background: #212529;
+  color: #fff;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.dark-mode footer {
+  background: #111;
+  color: #ccc;
+}
+
+/* TÍTULOS */
+h1, h2, h3, h4, h5 {
+  font-weight: bold;
+}
+
+/* MÍDIAS RESPONSIVAS */
+.responsive-video {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+}
+
+.responsive-video iframe,
+.responsive-video video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* BADGES DE STATUS */
+.badge {
+  font-size: 0.9em;
+  padding: 5px 10px;
+}
+
+/* RESPONSIVO EM TABELAS */
+.table-responsive {
+  margin-bottom: 2rem;
+}

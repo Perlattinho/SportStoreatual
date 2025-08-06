@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redefinir Senha - SportStore</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #f4f4f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+    .card {
+      width: 100%;
+      max-width: 400px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card shadow p-4">
+    <h4 class="text-center mb-3">Redefinir Senha</h4>
+    <form onsubmit="redefinirSenha(); return false;">
+      <div class="mb-3">
+        <label for="email" class="form-label">Digite seu e-mail cadastrado:</label>
+        <input type="email" class="form-control" id="email" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Enviar link de redefinição</button>
+      <div class="text-center mt-3">
+        <a href="login.html">Voltar ao login</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function redefinirSenha() {
+      const email = document.getElementById("email").value;
+      alert("Um link de redefinição de senha foi enviado para: " + email);
+      document.querySelector("form").reset();
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
